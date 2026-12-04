@@ -84,9 +84,11 @@ Chrome remains supported.
 
 ### OpenList startup
 
-The read-only schema guard retains two separate verified TLS queries after a
-production preflight failure. Logs distinguish fixed preflight reason codes and
-MySQL numeric error codes without printing connection details. Startup logs
+Before launching OpenList, the read-only PostgreSQL guard uses verified TLS
+to check the expected relations and column types, existing administrator and
+nonempty settings.
+Logs report fixed preflight reason codes and available PostgreSQL SQLSTATE
+without printing connection details. Startup logs
 separate database preflight, image acquisition,
 container launch, local HTTP readiness and admin login verification. Local
 HTTP readiness is not sufficient for signed Ready: the existing administrator
@@ -107,4 +109,4 @@ Tunnel failure diagnostics use the same safe categories in production and CI.
 
 ### CI validation stages (Specs #1152 and mcp-workers#1163)
 
-PRs retain static, protocol and deterministic Tunnel behavior checks without creating a Quick Tunnel. Main selects live protected/public synthetic Tunnel checks only for affected paths; shared or unknown changes and an untrusted preceding main CI require both. Each selected mode uses one disposable Runner; failures remain CI failures, not successful skips. Every main push in the maintenance and actual executor repositories runs the existing real Linux services, OpenList/MySQL, download network isolation and Windows smoke checks. A maintenance-repository receipt cannot substitute for successful CI of the exact main SHA in the actual executor. Add targeted pre-merge verification when platform-specific risk warrants it. No CI run grants production dispatch or repository synchronization authority.
+PRs retain static, protocol and deterministic Tunnel behavior checks without creating a Quick Tunnel. Main selects live protected/public synthetic Tunnel checks only for affected paths; shared or unknown changes and an untrusted preceding main CI require both. Each selected mode uses one disposable Runner; failures remain CI failures, not successful skips. Every main push in the maintenance and actual executor repositories runs the existing real Linux services, OpenList/PostgreSQL, download network isolation and Windows smoke checks. A maintenance-repository receipt cannot substitute for successful CI of the exact main SHA in the actual executor. Add targeted pre-merge verification when platform-specific risk warrants it. No CI run grants production dispatch or repository synchronization authority.
